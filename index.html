@@ -7,7 +7,7 @@
 <meta name="description" content="and, but, so, because и ещё 20 союзов на примерах из жизни. Где ставить запятую, парные союзы, ошибки русскоязычных, озвучка и 10 упражнений.">
 <meta property="og:title" content="Союзы в английском: клей для речи · гайд Диаса">
 <meta property="og:description" content="and, but, so, because и ещё 20 союзов на примерах из жизни. Где ставить запятую, парные союзы, ошибки русскоязычных, озвучка и 10 упражнений.">
-<meta property="og:image" content="media/dias-colosseum.webp">
+<meta property="og:image" content="media/dias-IMG_9925.webp">
 <meta name="theme-color" content="#FBF0DB">
 <link rel="icon" href="media/favicon.svg">
 <link rel="preload" href="assets/fonts/amaticsc-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -563,8 +563,112 @@ p{margin:0 0 14px}
 .lvl-nb{white-space:nowrap}
 .lead.center{margin-left:auto;margin-right:auto}
 .spent{background:var(--yel);color:var(--ink);border-radius:999px;padding:0 .35em;white-space:nowrap}
+
+/* ---- v3: rhythm, surfaces, motion ---- */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--lift:0 1px 2px rgba(43,33,27,.06),0 20px 38px -14px rgba(43,33,27,.26)}
+.sec{padding:84px 0}
+@media(min-width:900px){.sec{padding:128px 0}.hero{padding:64px 0 104px}}
+h2{margin-bottom:22px}
+.lead{line-height:1.6}
+.mt{margin-top:32px}.mt2{margin-top:52px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
+/* surfaces: one easing, one lift, hover only on real pointers */
+.card,.stat,.lvc,.fc,.shot,.hcell,.photo,.rev,.pw,.cr,.q,.note,.after div,.pmath div,.phones4 figure,.jn,.mins{transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out),background-color .25s ease}
+.card:hover,.stat:hover,.lvc:hover,.shot:hover,.hcell:hover{transform:none;box-shadow:none}
+.fc:hover{transform:none;box-shadow:none}
+@media(hover:hover) and (pointer:fine){
+ .card:hover,.stat:hover,.lvc:hover,.shot:hover,.hcell:hover,.jn:hover{transform:translateY(-6px);box-shadow:var(--lift)}
+ .fc:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:var(--lift)}
+ .q:hover{box-shadow:var(--lift)}
+ .cr:hover{transform:translateX(6px);box-shadow:var(--lift)}
+ .eico,.sico,.stat .sic,.cr .k .ki{transition:transform .45s var(--ease-out)}
+ .card:hover .eico,.fc:hover .eico,.stat:hover .sic,.card:hover .sico,.cr:hover .ki{transform:rotate(-10deg) scale(1.08)}
+ .mi .ic{transition:transform .3s var(--ease-out)}
+ .mi:hover .ic{transform:scale(1.18)}
+ .btn .ic{transition:transform .3s var(--ease-out)}
+ .btn:hover .ic{transform:scale(1.12) rotate(-6deg)}
+}
+/* press feedback */
+.btn,.navbtn,.chip,.seg button,.opt,.kb button,.pp button,.pw,.mi,.cup,.ft,.week i{-webkit-tap-highlight-color:transparent}
+.btn:active,.navbtn:active,.chip:active,.seg button:active,.opt:not([disabled]):active,.kb button:active,.pp button:active,.pw:active,.yes2:active{transform:scale(.97);transition-duration:.1s}
+.mi:active{background:rgba(255,211,110,.22)}
+.seg button{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.opt{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.kb button{transition:background-color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.var{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.opt.ok{animation:okpop .38s var(--ease-out)}
+.opt.no{animation:nope .4s var(--ease-io)}
+@keyframes okpop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes nope{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.why.on{animation:rise .35s var(--ease-out)}
+.faq details[open] p{animation:rise .35s var(--ease-out)}
+.faq summary .ic{transition:transform .35s var(--ease-out)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* speaker: icon cross-fades into a small equalizer while the phrase plays */
+.say{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.say:hover{transform:none}
+@media(hover:hover) and (pointer:fine){.say:hover{transform:scale(1.06)}}
+.say:active{transform:scale(.9)}
+.say>svg,.say>.eq,.spk>*{grid-area:1/1}
+.spk{display:inline-grid;place-items:center;flex:none}
+.say>svg.ic,.spk>svg.ic,.eq{transition:opacity .3s cubic-bezier(.2,0,0,1),transform .3s cubic-bezier(.2,0,0,1),filter .3s cubic-bezier(.2,0,0,1)}
+.eq{display:inline-flex;align-items:center;justify-content:center;gap:2px;width:18px;height:16px;opacity:0;transform:scale(.25);filter:blur(4px);pointer-events:none}
+.eq i{display:block;width:3px;height:100%;border-radius:2px;background:currentColor;transform:scaleY(.3)}
+.on>.eq,.on>.spk>.eq{opacity:1;transform:none;filter:none}
+.on>svg.ic,.on>.spk>svg.ic{opacity:0;transform:scale(.25);filter:blur(4px)}
+.on .eq i{transform:scaleY(.55)}
+.playing .eq i{animation:eqb .82s ease-in-out infinite}
+.playing .eq i:nth-child(2){animation-delay:-.55s}.playing .eq i:nth-child(3){animation-delay:-.25s}.playing .eq i:nth-child(4){animation-delay:-.7s}
+@keyframes eqb{0%,100%{transform:scaleY(.28)}50%{transform:scaleY(1)}}
+.chip.on,.pw.on{background:var(--yel)}
+.mi.on{background:rgba(255,211,110,.2)}
+.btn.cream.on{background:var(--yel);border-color:var(--yel)}
+/* how a conjunction joins two parts */
+.joins{display:grid;gap:16px;margin:18px 0 22px}
+@media(min-width:900px){.joins{grid-template-columns:1fr 1.35fr}}
+.jn{background:var(--paper);border-radius:var(--r);padding:26px 20px 18px;display:flex;flex-direction:column;gap:18px;cursor:pointer;text-align:center}
+.jn-row{display:flex;align-items:center;justify-content:center;min-height:120px}
+.jp{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 18px;border-radius:20px;background:var(--cream);font-weight:700;font-size:clamp(18px,2.1vw,22px);line-height:1.2;white-space:nowrap;position:relative}
+.jn.coord .jp{min-width:112px}
+.jp.m{background:var(--yel2)}
+.jp.s{color:var(--blue);border:2px dashed rgba(47,120,189,.45);background:var(--cream)}
+.jp small{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.jl{flex:0 0 26px;height:4px;border-radius:4px;background:var(--ink)}
+.jl.l{transform-origin:0 50%}.jl.r{transform-origin:100% 50%}
+.jc{display:inline-grid;place-items:center;min-height:50px;padding:6px 16px;border-radius:999px;background:var(--red);color:var(--cream);font-weight:800;font-size:20px;line-height:1;flex:none}
+.jn.sub .jn-row{align-items:flex-start;padding-top:4px}
+.jn.sub .jl.r,.jn.sub .jc{margin-top:27px}
+.jn.sub .jc{margin-top:4px}
+.jn.sub .jl.l{margin-top:27px}
+.jn.sub .jp.s{margin-top:30px}
+.jn.sub .jl.r{margin-top:27px;transform-origin:0 50%;transform:rotate(28deg);flex-basis:30px}
+.jn-f{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px;text-align:left}
+.jn-f b{font-size:17px}
+@media(max-width:620px){
+ .jn-row{flex-direction:column;min-height:0}
+ .jn .jl,.jn.sub .jl.l,.jn.sub .jl.r{flex:0 0 22px;width:4px;height:22px;margin:0;transform:none}
+ .jn .jl.l{transform-origin:50% 0}.jn .jl.r{transform-origin:50% 100%}
+ .jn.sub .jn-row{align-items:center;padding:0}
+ .jn.sub .jc,.jn.sub .jp.s{margin:0}
+ .jp small{position:static;transform:none;display:block;margin-left:10px}
+ .jp{white-space:normal}
+}
+/* photos: frames keep 3:4, straighten on hover */
+.ad-head{align-items:center}
+.ad-head .dias{width:260px;transition:transform .4s var(--ease-out)}
+.ad-head .dias img{aspect-ratio:3/4;object-fit:cover;object-position:50% 50%}
+@media(min-width:860px){.ad-head{grid-template-columns:1fr 300px}.ad-head .dias{width:300px}}
+.author .ph{transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out)}
+.hero-ph .fr{transition:transform .5s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.ad-head .dias:hover{transform:rotate(0)}.author .ph:hover{transform:rotate(0);box-shadow:var(--lift)}}
+.hero-ph .cap{white-space:nowrap}
+.hero h1{margin-bottom:24px}
+.tok.sent{display:inline-block;min-height:0;padding:16px 18px;max-width:100%}
+.tok.sent .tok.cm2{display:inline;padding:0 0 0 1px;font-size:1.4em}.hero .lead{text-wrap:balance;margin-bottom:30px}
+@media(max-width:400px){.hero-ph .cap{font-size:13px;left:-2px}}
 </style>
 
+<script src="media/voice/voice.js?v=1hzdfzj"></script>
 </head>
 <body>
 
@@ -611,6 +715,7 @@ p{margin:0 0 14px}
 <symbol id="i-logic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12H12l4.5-5M12 12l4.5 5"/></symbol>
 <symbol id="i-comma" viewBox="0 0 24 24"><path d="M11 9a2 2 0 1 1 2 2c0 3-1.5 5-3.5 6"/></symbol>
 <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/></symbol>
+<symbol id="i-spire" viewBox="0 0 24 24"><path d="M3 21h18M6 21V11l2-7 2 7v10M14 21V11l2-7 2 7v10M10 14h4M10 21v-3a2 2 0 0 1 4 0v3"/></symbol>
 <symbol id="i-rome" viewBox="0 0 24 24"><path d="M3 20h18M4 20V9a8 8 0 0 1 16 0v11"/><path d="M8 20v-5a2 2 0 0 1 4 0v5M12 20v-5a2 2 0 0 1 4 0v5M7 10h2M11 10h2M15 10h2"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
 <symbol id="i-ai" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="4"/><path d="M9 11h.01M15 11h.01M9.5 14.5h5M12 3v3"/></symbol>
@@ -668,7 +773,7 @@ p{margin:0 0 14px}
   <h1 id="h1">Союзы: клей для английского</h1>
   <p class="lead">Маленькие слова and, but, so и because превращают кучу коротких фраз в нормальную речь. Разбираю их на примерах из своей жизни: Рим, учёба, кофе, экзамены.</p>
   <div class="btns" style="justify-content:center"><a class="btn" href="#story">Начать<svg class="ic"><use href="#i-down"/></svg></a><a class="btn ghost" href="#practice">Сразу к упражнениям</a></div>
-  <div class="hero-ph"><div class="fr"><img src="media/dias-colosseum.webp" width="1000" height="1333" alt="Диас у Колизея в Риме"></div><span class="cap"><svg class="ic" style="width:18px;height:18px"><use href="#i-rome"/></svg>Рим, Колизей</span></div>
+  <div class="hero-ph"><div class="fr"><img src="media/dias-IMG_9925.webp" width="1200" height="1600" alt="Диас у собора Саграда Фамилия в Барселоне"></div><span class="cap"><svg class="ic" style="width:18px;height:18px"><use href="#i-spire"/></svg>Барселона, Саграда Фамилия</span></div>
   <div class="meta"><span class="chip"><svg class="ic"><use href="#i-say"/></svg>Озвучка у каждого примера</span><span class="chip"><svg class="ic"><use href="#i-glue"/></svg>25 главных союзов</span><span class="chip"><svg class="ic"><use href="#i-check"/></svg>10 упражнений с разбором</span></div>
  </div>
 </section>
@@ -703,6 +808,10 @@ p{margin:0 0 14px}
   <p class="muted">Нажми на карточку, чтобы перевернуть. Динамик читает слово по-английски.</p>
   <div class="grid g3 mt" id="vocab"></div>
   <h3 class="mt2">Два вида союзов</h3>
+  <div class="joins" aria-hidden="false">
+   <div class="jn coord" data-jn><div class="jn-row" aria-label="tea or coffee"><span class="jp">tea</span><span class="jl l"></span><span class="jc">or</span><span class="jl r"></span><span class="jp">coffee</span></div><div class="jn-f"><b>Сочинительные</b><button class="say" data-say="tea or coffee" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></div></div>
+   <div class="jn sub" data-jn><div class="jn-row" aria-label="I stayed home because I was sick"><span class="jp m">I stayed home<small>главная часть</small></span><span class="jl l"></span><span class="jc">because</span><span class="jl r"></span><span class="jp s">I was sick<small>придаточная</small></span></div><div class="jn-f"><b>Подчинительные</b><button class="say" data-say="I stayed home because I was sick." aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></div></div>
+  </div>
   <table class="vt"><thead><tr><th>Вид</th><th>Что делает</th><th>Пример</th><th></th></tr></thead><tbody>
    <tr><td>Сочинительные</td><td data-l="Что делает">соединяют равные части: два слова или два полных предложения</td><td data-l="Пример">tea <span class="cj">or</span> coffee</td><td><button class="say" data-say="tea or coffee" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></td></tr>
    <tr><td>Подчинительные</td><td data-l="Что делает">цепляют к главной фразе придаточную, которая сама не живёт</td><td data-l="Пример">I stayed home <span class="cj">because</span> I was sick</td><td><button class="say" data-say="I stayed home because I was sick." aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></td></tr>
@@ -955,7 +1064,7 @@ p{margin:0 0 14px}
  <img class="deco" src="media/deco/balloon-green.webp" alt="" data-float style="width:clamp(70px,12vw,140px);left:-10px;top:40px">
  <div class="wrap">
   <div class="ad-head"><div><h2>Одна тема готова. В курсе их 210+</h2>
-  <p class="lead">Ты на этой странице уже <b class="spent" data-spent>несколько минут</b>. За эти минуты разобраны союзы: пары, запятые, придаточные. Так же, по шагам и с проверкой, в Dias English разобрана грамматика от A0 до C1.</p></div><div class="dias"><img loading="lazy" src="media/dias-study.webp" width="1200" height="900" alt="Диас занимается у окна с книгой и ноутбуком"></div></div>
+  <p class="lead">Ты на этой странице уже <b class="spent" data-spent>несколько минут</b>. За эти минуты разобраны союзы: пары, запятые, придаточные. Так же, по шагам и с проверкой, в Dias English разобрана грамматика от A0 до C1.</p></div><div class="dias"><img loading="lazy" src="media/dias-IMG_1690.webp" width="1200" height="1600" alt="Диас у Колизея в Риме"></div></div>
   <div class="story">
    <div class="note rv"><p>Знакомая готовилась к собеседованию на английском. Выучила ответы. Говорит гладко. Я слушаю.</p><p style="margin:0">I studied in Almaty. I worked in a bank. I like people. I want this job. Ответы правильные. Человека за ними не видно.</p></div>
    <div class="note rv"><p>Рекрутер не спросит, знаешь ли ты союзы. Он просто почувствует, что ответы рубленые. Как анкета, которую читают вслух.</p><p style="margin:0">Хватило бы двух связок: because и so.</p></div>
@@ -1068,7 +1177,7 @@ p{margin:0 0 14px}
 <section class="sec yel-p" id="author">
  <div class="wrap">
   <div class="author">
-   <div class="ph rv"><img loading="lazy" src="media/dias-coffee.webp" width="900" height="1200" alt="Диас с чашкой кофе в римском кафе"></div>
+   <div class="ph rv"><img loading="lazy" src="media/dias-IMG_9347.webp" width="1200" height="1600" alt="Диас у Парфенона в Афинах"></div>
    <div class="rv"><h2>Кто собрал курс</h2><p class="lead">Я Диас. Вырос в ауле Казыгурт, учился в НИШ, сейчас учусь в Sapienza в Риме. Говорю на английском, итальянском и русском.</p><p>Курс я собрал как карту, которой мне самому не хватало: что учить сегодня и что завтра. Всё лежит в Notion и открывается с телефона и ноутбука.</p><p style="margin:0">Уровни идут по порядку, у каждого своя дорожная карта, гайды по темам и проверка в конце этапа.</p></div>
   </div>
  </div>
@@ -1166,11 +1275,14 @@ function sayBtn(t){return '<button class="say" data-say="'+t.replace(/"/g,'&quot
 var enVoice=null;
 function pickVoice(){if(!('speechSynthesis' in window))return;var v=speechSynthesis.getVoices();enVoice=v.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||v.filter(function(x){return /^en[-_]GB/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null;window.__enVoice=enVoice?enVoice.name+' '+enVoice.lang:null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speak(text,btn){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=enVoice?enVoice.lang:'en-US';u.rate=.9;if(enVoice)u.voice=enVoice;if(btn){btn.classList.add('on');u.onend=u.onerror=function(){btn.classList.remove('on')}}speechSynthesis.speak(u);window.__lastSaid=text}
+var curSay=null,sayTok=0;
+function eqize(b){if(!b||b.__eq)return;b.__eq=1;var u=b.querySelector('svg.ic use[href="#i-say"]');if(!u)return;var svg=u.parentNode,eq=d.createElement('span');eq.className='eq';eq.setAttribute('aria-hidden','true');eq.innerHTML='<i></i><i></i><i></i><i></i>';if(svg.parentNode===b&&b.classList.contains('say')){b.appendChild(eq);return}var w=d.createElement('span');w.className='spk';svg.parentNode.insertBefore(w,svg);w.appendChild(svg);w.appendChild(eq)}
+function sayOff(b){if(b)b.classList.remove('on','playing')}
+function speak(text,btn){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var tok=++sayTok;if(curSay&&curSay!==btn)sayOff(curSay);curSay=btn||null;var u=new SpeechSynthesisUtterance(text);u.lang=enVoice?enVoice.lang:'en-US';u.rate=.9;if(enVoice)u.voice=enVoice;if(btn){eqize(btn);btn.classList.add('on');btn.classList.remove('playing');u.onstart=function(){if(tok===sayTok)btn.classList.add('playing')};u.onend=u.onerror=function(){if(tok!==sayTok)return;sayOff(btn);curSay=null}}speechSynthesis.speak(u);window.__lastSaid=text}
 d.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(!b)return;e.stopPropagation();if(b.closest('.flip'))e.preventDefault();speak(b.getAttribute('data-say'),b)},true);
 
 /* no hanging one-letter words */
-(function(){var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode.nodeName;return /SCRIPT|STYLE/.test(p)?2:1}});var n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|[\s(])([вкосуиаяВКОСУИАЯ])\s/g,'$1$2 ')}})();
+(function(){var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode.nodeName;return /SCRIPT|STYLE/.test(p)?2:1}});var n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/([вкосуиаяВКОСУИАЯ])\s/g,function(m,c,o,str){var p=o?str.charAt(o-1):'';return !p||/[\s(\u00a0]/.test(p)?c+'\u00a0':m}).replace(/(\d)\s€/g,'$1\u00a0€').replace(/·\s(\d)/g,'·\u00a0$1')}})();
 
 /* nav + progress */
 var nb=$('#navbtn'),np=$('#navp');
@@ -1292,24 +1404,37 @@ var PPD=[["n-a0-roadmap-desktop-01", "Дорожная карта A0-A1", "Ше�
 if($('#pp')){ppShow(0,false);$('#pp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#pp button').forEach(function(x){x.classList.toggle('on',x===b)});ppShow(+b.dataset.i,true)})}
 d.addEventListener('click',function(e){var a=e.target.closest('a[href*="lava.top"]');if(a)party(10)});
 
+$$('[data-say],.say').forEach(eqize);
+
 /* GSAP */
 function startAnim(){
  if(!window.gsap||!window.ScrollTrigger){d.documentElement.classList.add('nogsap');return}
  if(rm){d.documentElement.classList.add('rm');return}
  gsap.registerPlugin(ScrollTrigger);
- var h1=$('#h1');if(window.SplitText){gsap.registerPlugin(SplitText);var sp=new SplitText(h1,{type:'words,chars'});gsap.from(sp.chars,{yPercent:110,opacity:0,rotate:8,duration:.7,stagger:.03,ease:'back.out(1.6)'})}
- gsap.from('.hero-ph',{y:40,opacity:0,scale:.92,duration:1,delay:.3,ease:'power3.out'});
+ var h1=$('#h1'),hero=gsap.timeline({defaults:{ease:'power3.out'}});
+ if(window.SplitText){gsap.registerPlugin(SplitText);var sp=new SplitText(h1,{type:'words,chars'});hero.from(sp.chars,{yPercent:110,opacity:0,rotate:8,duration:.7,stagger:.025,ease:'back.out(1.6)'})}
+ hero.from('.hero .lead',{y:18,opacity:0,duration:.6},'-=.45')
+  .from('.hero .btns .btn',{y:16,opacity:0,duration:.5,stagger:.08,clearProps:'transform,opacity'},'-=.4')
+  .fromTo('.hero-ph .fr',{clipPath:'inset(100% 0% 0% 0% round 40px)',rotate:4},{clipPath:'inset(0% 0% 0% 0% round 40px)',rotate:-2.5,duration:1.1,ease:'expo.out',clearProps:'clipPath,transform'},'-=.35')
+  .from('.hero-ph img',{scale:1.18,duration:1.4,ease:'expo.out',clearProps:'transform'},'<')
+  .from('.hero-ph .cap',{x:-24,opacity:0,rotate:-14,duration:.6,ease:'back.out(1.6)',clearProps:'transform,opacity'},'-=.9')
+  .from('.hero .meta .chip',{y:14,opacity:0,duration:.45,stagger:.07,clearProps:'transform,opacity'},'-=.5');
+ gsap.to('.hero-ph',{y:-40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}});
  $$('[data-float]').forEach(function(el,i){gsap.to(el,{y:i%2?-16:16,rotate:i%2?4:-4,duration:2.6+i%3*.6,ease:'sine.inOut',yoyo:true,repeat:-1})});
  if($('.dbar'))gsap.from('.dbar>div',{y:30,opacity:0,duration:.6,stagger:.15,ease:'back.out(1.6)',clearProps:'transform,opacity',scrollTrigger:{trigger:'.dbar',start:'top 85%',once:true}});
  if($('.week'))gsap.from(['.week','.wleg'],{y:20,opacity:0,duration:.5,stagger:.12,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.week',start:'top 90%',once:true}});
- ScrollTrigger.batch('.rv',{start:'top 88%',once:true,onEnter:function(b){gsap.fromTo(b,{y:36,opacity:0},{y:0,opacity:1,duration:.7,stagger:.09,ease:'power3.out',overwrite:true})}});
+ ScrollTrigger.batch('.rv',{start:'top 88%',once:true,interval:.12,onEnter:function(b){var past=b.filter(function(e){return e.getBoundingClientRect().bottom<0}),vis=b.filter(function(e){return past.indexOf(e)<0});if(past.length)gsap.set(past,{clearProps:'transform,opacity',overwrite:true});if(vis.length)gsap.fromTo(vis,{y:40,opacity:0},{y:0,opacity:1,duration:.85,stagger:Math.min(.08,.5/vis.length),ease:'power4.out',overwrite:true,clearProps:'transform,opacity'})}});
  gsap.set('.rv',{opacity:0});
- $$('main h2').forEach(function(h){gsap.fromTo(h,{clipPath:'inset(-30% 100% -30% 0)'},{clipPath:'inset(-30% -5% -30% 0)',duration:1,ease:'power2.inOut',scrollTrigger:{trigger:h,start:'top 90%',once:true},onComplete:function(){h.style.clipPath=''}})});
+ $$('main h2').forEach(function(h){if(h.closest('.rv'))return;var c=h.classList.contains('center')||!!h.closest('.center'),
+   tl=gsap.timeline({scrollTrigger:{trigger:h,start:'top 88%',once:true}});
+  tl.fromTo(h,{clipPath:c?'inset(-30% 50% -30% 50%)':'inset(-30% 100% -30% 0%)',y:14},{clipPath:'inset(-30% -5% -30% -5%)',y:0,duration:.95,ease:'power3.inOut',clearProps:'clipPath,transform'});
+  var nx=[],el=h.nextElementSibling;while(el&&nx.length<2&&el.tagName==='P'){nx.push(el);el=el.nextElementSibling}
+  if(nx.length)tl.from(nx,{y:16,opacity:0,duration:.6,stagger:.1,ease:'power3.out',clearProps:'transform,opacity'},'-=.45')});
  $$('.deco').forEach(function(el,i){gsap.to(el,{yPercent:i%2?-60:-30,ease:'none',scrollTrigger:{trigger:el.closest('.sec'),start:'top bottom',end:'bottom top',scrub:true}})});
  $$('.mq-track').forEach(function(t){var alt=t.parentNode.classList.contains('alt');gsap.fromTo(t,{xPercent:alt?-50:0},{xPercent:alt?0:-50,duration:30,ease:'none',repeat:-1})});
- gsap.from('#chat .bub',{y:24,scale:.7,opacity:0,duration:.5,stagger:.55,ease:'back.out(1.8)',scrollTrigger:{trigger:'#chat',start:'top 80%',once:true}});
- gsap.from('.why-c .ico',{rotate:-180,scale:0,duration:.7,stagger:.12,ease:'back.out(1.7)',scrollTrigger:{trigger:'#why',start:'top 75%',once:true}});
- ScrollTrigger.batch('.sico,.eico,.cr .ki,.stat .sic',{start:'top 90%',once:true,onEnter:function(b){gsap.from(b,{scale:0,rotate:-25,duration:.6,stagger:.1,ease:'back.out(2)'})}});
+ gsap.from('#chat .bub',{y:24,scale:.9,opacity:0,transformOrigin:function(i,e){return e.classList.contains('r')?'100% 100%':'0% 100%'},clearProps:'transform,opacity',duration:.5,stagger:.55,ease:'back.out(1.8)',scrollTrigger:{trigger:'#chat',start:'top 80%',once:true}});
+ gsap.from('.why-c .ico',{rotate:-120,scale:.5,opacity:0,clearProps:'transform,opacity',duration:.7,stagger:.12,ease:'back.out(1.7)',scrollTrigger:{trigger:'#why',start:'top 75%',once:true}});
+ ScrollTrigger.batch('.sico,.eico,.cr .ki,.stat .sic',{start:'top 90%',once:true,onEnter:function(b){gsap.from(b,{scale:.5,opacity:0,rotate:-25,duration:.6,stagger:.08,ease:'back.out(2)',clearProps:'transform,opacity'})}});
  /* FANBOYS: tiles flip one by one */
  ScrollTrigger.create({trigger:'#fan',start:'top 75%',once:true,onEnter:function(){$$('#fan .ft').forEach(function(t,i){setTimeout(function(){t.classList.add('on')},300+i*220)})}});
  gsap.from('#fan .ft',{y:40,opacity:0,stagger:.08,duration:.5,ease:'back.out(1.8)',scrollTrigger:{trigger:'#fan',start:'top 85%',once:true}});
@@ -1322,9 +1447,22 @@ function startAnim(){
   dots.forEach(function(x,k){x.classList.toggle('on',k===0)})}
  function flyIn(tl,f,parts){parts.forEach(function(p,k){var t=+p.dataset.t;var from=t===1?{x:-120,rotate:-6}:t===2?{x:120,rotate:6}:t===3?{y:-90,scale:.3,rotate:-20}:{y:24};tl.from(p,Object.assign({autoAlpha:0,duration:.45,ease:'back.out(1.7)'},from),k?'>-0.05':'>')})}
  scene('#sc-glue',flyIn);scene('#sc-comma',flyIn);
+ /* join diagrams: two parts slide in, glue lines draw, the conjunction snaps into the joint */
+ $$('[data-jn]').forEach(function(jn){var ps=$$('.jp',jn),ls=$$('.jl',jn),c=$('.jc',jn),sub=jn.classList.contains('sub'),lab=$$('.jp small',jn);
+  function build(){var col=getComputedStyle($('.jn-row',jn)).flexDirection==='column',ax=col?'y':'x',sc=col?'scaleY':'scaleX',t=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});
+   var a={opacity:0,duration:.55},b={opacity:0,duration:.55};a[ax]=-48;b[ax]=48;if(sub&&!col){b.y=36;b.x=24;b.rotate=6}
+   t.from(ps[0],a).from(ps[1],b,'<.08');
+   var l0={duration:.35,ease:'power2.inOut',stagger:.06};l0[sc]=0;t.from(ls,l0,'-=.15');
+   t.from(c,{scale:.6,opacity:0,rotate:-12,duration:.5,ease:'back.out(2.2)'},'-=.12');
+   var n1={duration:.14,yoyo:true,repeat:1,ease:'power1.inOut'},n2={duration:.14,yoyo:true,repeat:1,ease:'power1.inOut'};n1[ax]=col?5:7;n2[ax]=col?-5:-7;
+   t.to(ps[0],n1).to(ps[1],n2,'<');
+   if(lab.length)t.from(lab,{opacity:0,duration:.4,stagger:.1},'-=.1');
+   return t}
+  var t=build();ScrollTrigger.create({trigger:jn,start:'top 82%',once:true,onEnter:function(){t.play(0)}});
+  jn.addEventListener('click',function(e){if(e.target.closest('[data-say]'))return;t.progress(1).kill();gsap.set(ps.concat(ls,[c],lab),{clearProps:'transform,opacity'});t=build();t.play(0)})});
  /* timeline */
  gsap.fromTo('#tl .rail i',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 70%',end:'bottom 60%',scrub:.5}});
- gsap.from('#tl .num',{scale:0,duration:.5,stagger:.1,ease:'back.out(2)',scrollTrigger:{trigger:'#tl',start:'top 75%',once:true}});
+ gsap.from('#tl .num',{scale:.5,opacity:0,duration:.5,stagger:.1,ease:'back.out(2)',scrollTrigger:{trigger:'#tl',start:'top 75%',once:true}});
  /* top25 rows */
  gsap.from('#t25 .mi',{x:-24,opacity:0,stagger:.04,duration:.4,ease:'power2.out',scrollTrigger:{trigger:'#menu',start:'top 80%',once:true}});
  gsap.from('#prov .pw',{y:40,opacity:0,rotate:function(i){return i%2?6:-6},stagger:.1,duration:.6,ease:'back.out(1.6)',scrollTrigger:{trigger:'#prov',start:'top 85%',once:true}});
